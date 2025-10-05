@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Units Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        button {
+            margin: 20px;
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        option {
+            margin: 30px;
+            padding: 15px 30px;
+            font-size: 16px
+        }
+
+        form{
+            font-size: 20px;
+        }
+
+        input{
+            block-size: 20px;
+            margin-top: 0.2%;
+            margin-bottom: 0.5%;
+        }
+
+        select{
+            block-size: 25px;
+            margin-top: 0.2%;
+            margin-bottom: 0.5%;
+            font-size: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Enter Below Details to Predict the Units to be Sale Today</h1>
+
+    <form action="{{ url_for('units_prediction')}}" method="post">
+
+        Choose the Flower
+        <br>
+        <label>
+            <select name="flowerName">
+                <option value="0">Marigold</option>
+                <option value="1">Jasmine</option>
+            </select>
+        </label>
+        <br><br>
+
+        Do you have any Festival Today?
+        <br>
+        <label>
+            <select name="festivalDayOrNot">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </label>
+        <br><br>
+
+        Please select the Today's Day
+        <br>
+        <label>
+            <select name="selectTheDay">
+                <option value="0">Monday</option>
+                <option value="1">Tuesday</option>
+                <option value="2">Wednesday</option>
+                <option value="3">Thursday</option>
+                <option value="4">Friday</option>
+                <option value="5">Saturday</option>
+                <option value="6">Sunday</option>
+            </select>
+        </label>
+        <br>
+        <br>
+
+        Choose the Price category (Low = 0 to 125.0, Medium = 125.0 to 300.0,
+        High = 300.0 to above)
+        <br>
+        <label>
+            <select name="selectThePriceCategory">
+                <option value="0">Low</option>
+                <option value="1">Medium</option>
+                <option value="2">High</option>
+            </select>
+        </label>
+        <br>
+
+        <button type="submit">Predict</button>
+    </form>
+    <button onclick="window.location.href='/'">Back</button>
+</body>
+</html>

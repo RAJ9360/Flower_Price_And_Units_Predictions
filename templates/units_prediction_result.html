@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        button {
+            margin: 20px;
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+    </style>
+    <title>Units Prediction Result</title>
+</head>
+<body>
+    <h1>Units Prediction Result</h1>
+
+    <p>Flower:
+        {% if flower == 0 %}Marigold
+        {% else %}Jasmine
+        {% endif %}
+    </p>
+    <p>Festival Today:
+        {% if festival == 1 %}Yes
+        {% else %}No
+        {% endif %}
+    </p>
+    <p>Day:
+        {% if day == 0 %}Monday
+        {% elif day == 1 %}Tuesday
+        {% elif day == 2 %}Wednesday
+        {% elif day == 3 %}Thursday
+        {% elif day == 4 %}Friday
+        {% elif day == 5 %}Saturday
+        {% else %}Sunday
+        {% endif %}
+    </p>
+    <p>Price Category:
+        {% if price_category == 0 %}Low
+        {% elif price_category ==1 %}Medium
+        {% else %}High
+        {% endif %}
+    </p>
+
+
+    <h2>Predicted Units Category: {{ predicted_units_category }}</h2>
+
+
+
+    <button onclick="window.location.href='/pricePrediction'">Price Prediction</button>
+    <button onclick="window.location.href='/unitsPrediction'">Units Prediction</button>
+    <button onclick="window.location.href='/'">Home</button>
+
+</body>
+</html>

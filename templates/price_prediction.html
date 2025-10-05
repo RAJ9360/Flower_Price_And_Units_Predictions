@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        button {
+            margin: 20px;
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        option {
+            margin: 30px;
+            padding: 15px 30px;
+            font-size: 16px
+        }
+
+        form{
+            font-size: 20px;
+        }
+
+        input{
+            block-size: 20px;
+            margin-top: 0.2%;
+            margin-bottom: 0.5%;
+        }
+
+        select{
+            block-size: 25px;
+            margin-top: 0.2%;
+            margin-bottom: 0.5%;
+            font-size: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Enter Below Details to Predict the Price of Flower</h1>
+
+    <form action="{{ url_for('price_prediction')}}" method="post">
+
+        Choose the Flower
+        <br>
+        <label>
+            <select name="flowerName">
+                <option value="0">Marigold</option>
+                <option value="1">Jasmine</option>
+            </select>
+        </label>
+        <br><br>
+
+        Do you have any Festival Today?
+        <br>
+        <label>
+            <select name="festivalDayOrNot">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </label>
+        <br><br>
+
+        Today is the Weekend? (Saturday or Sunday)
+        <br>
+        <label>
+            <select name="weekendOrNot" id="weekend" onchange="updateDays()">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </label>
+
+        <br><br>
+
+        Please select the Today's Day
+        <br>
+        <label>
+            <select name="selectTheDay" id="day"></select>
+        </label>
+        <br>
+
+        <button type="submit">Predict</button>
+    </form>
+    <button onclick="window.location.href='/'">Back</button>
+
+    <script>
+        function updateDays() {
+            const daySelect = document.getElementById('day');
+            const weekend = document.getElementById('weekend').value;
+            daySelect.innerHTML='';
+
+            let days = [];
+            let values = [];
+
+            if (weekend === '1') {
+                days = ['Saturday', 'Sunday'];
+                values = ['5', '6'];
+            }
+            else {
+                days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+                values = ['0','1','2','3','4'];
+            }
+
+            for (let i = 0; i < days.length; i++) {
+                const opt = document.createElement('option');
+                opt.value = values[i];
+                opt.text = days[i];
+                daySelect.add(opt);
+            }
+        }
+
+        updateDays();
+    </script>
+</body>
+</html>
